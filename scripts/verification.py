@@ -3,7 +3,7 @@
 
 Argo CD Notifications sets the commit status "argocd/voiceai-<env>" on the GitOps commit it synced, and only once that
 exact revision synced successfully (PreSync migration and PostSync smoke Job included) and the application is Healthy
-(infrastructure/modules/eks-platform/argocd-values.yaml). So "release R is verified in env E" means: a commit on main
+(voice-ai-infrastructure/modules/eks-platform/argocd-values.yaml). So "release R is verified in env E" means: a commit on main
 that set environments/E/release.values.yaml to R has a successful argocd/voiceai-E status. A Synced/Healthy state of a
 previous revision can never count.
 

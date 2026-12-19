@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Apply the Argo CD AppProject, the locked default project and the Applications of this repository. Run by an
 # administrator on the admin host (kubectl context of the PRODUCTION cluster):
-#   bootstrap/apply.sh https://github.com/<owner>/voiceai-gitops-production.git
+#   bootstrap/apply.sh https://github.com/<owner>/voice-ai-gitops-prod.git
 # Shows a server-side diff first and asks for confirmation.
 set -euo pipefail
 

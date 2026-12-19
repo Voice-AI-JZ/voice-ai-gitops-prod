@@ -1,7 +1,8 @@
-# Every change needs a review by the owners below (branch protection: "Require review from Code Owners").
-# Replace the placeholder teams with real ones when publishing this repository.
-*                         @OWNER/voiceai-platform
-/bootstrap/               @OWNER/voiceai-platform
-/environments/            @OWNER/voiceai-release-managers
-/.github/                 @OWNER/voiceai-platform
-/scripts/                 @OWNER/voiceai-platform
+# Every change needs a review by the owners below (ruleset: "Require review from Code Owners").
+# Single maintainer: the repository owner. In an organisation, name teams instead (e.g. @<org>/voiceai-platform, and
+# @<org>/voiceai-release-managers for /environments/ of the production repository).
+*                         @jiteshzope
+/bootstrap/               @jiteshzope
+/environments/            @jiteshzope
+/.github/                 @jiteshzope
+/scripts/                 @jiteshzope

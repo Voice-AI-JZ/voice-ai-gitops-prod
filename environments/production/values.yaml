@@ -1,6 +1,6 @@
 # Human-owned configuration of PRODUCTION (non-secret). Values that identify AWS resources are example placeholders
 # (account 000000000000, example.com): replace them with the outputs of
-#   terraform -chdir=infrastructure/live/production/data-production output helm_values
+#   terraform -chdir=voice-ai-infrastructure/live/production/data-production output helm_values
 # before the first sync, and set config.livekitUrl to the production LiveKit project. chart/ and release.values.yaml
 # are written by scripts/releasectl.py (promotion workflow) and must not be edited here. Changes need a reviewed pull
 # request (CODEOWNERS); secrets live in AWS Secrets Manager only.

@@ -32,7 +32,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  NONPROD_GITOPS_REPOSITORY: ${{ vars.NONPROD_GITOPS_REPOSITORY }} # owner/voiceai-gitops-nonprod
+  NONPROD_GITOPS_REPOSITORY: ${{ vars.NONPROD_GITOPS_REPOSITORY }} # owner/voice-ai-gitops-nonprod
 
 jobs:
   prepare:
