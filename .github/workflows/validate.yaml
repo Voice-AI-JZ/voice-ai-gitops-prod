@@ -30,7 +30,12 @@ jobs:
           version: v4.1.3
       - name: tools (pinned versions, checksum-verified)
         run: |
-          pip install --disable-pip-version-check pytest==9.2.0 checkov==3.4.15
+          pip install --disable-pip-version-check pytest==9.2.0
+          # checkov 3.4.15 pins packaging<24 and pytest 9 needs >=24: checkov gets its own virtualenv; only its
+          # entry point goes on the PATH, so python keeps meaning the interpreter that has pytest.
+          python -m venv "$RUNNER_TEMP/checkov"
+          "$RUNNER_TEMP/checkov/bin/pip" install --disable-pip-version-check --quiet checkov==3.4.15
+          sudo ln -s "$RUNNER_TEMP/checkov/bin/checkov" /usr/local/bin/checkov
           curl -fsSL -o kubeconform.tar.gz https://github.com/yannh/kubeconform/releases/download/v0.7.0/kubeconform-linux-amd64.tar.gz
           echo "c31518ddd122663b3f3aa874cfe8178cb0988de944f29c74a0b9260920d115d3  kubeconform.tar.gz" | sha256sum --check
           tar -xzf kubeconform.tar.gz kubeconform && sudo install kubeconform /usr/local/bin/ && rm kubeconform.tar.gz
