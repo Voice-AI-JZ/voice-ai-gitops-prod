@@ -1,8 +1,7 @@
 # Every change needs a review by the owners below (ruleset: "Require review from Code Owners").
-# Single maintainer: the repository owner. In an organisation, name teams instead (e.g. @<org>/voiceai-platform, and
-# @<org>/voiceai-release-managers for /environments/ of the production repository).
-*                         @jiteshzope
-/bootstrap/               @jiteshzope
-/environments/            @jiteshzope
-/.github/                 @jiteshzope
-/scripts/                 @jiteshzope
+# Teams of the Voice-AI-JZ organisation: they must be visible and have write access to this repository.
+*                         @Voice-AI-JZ/voiceai-platform
+/bootstrap/               @Voice-AI-JZ/voiceai-platform
+/environments/            @Voice-AI-JZ/voiceai-release-managers
+/.github/                 @Voice-AI-JZ/voiceai-platform
+/scripts/                 @Voice-AI-JZ/voiceai-platform

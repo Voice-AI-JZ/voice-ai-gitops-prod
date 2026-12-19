@@ -6,13 +6,13 @@ bot, non-prod Argo CD) can write it. Argo CD on the production EKS cluster syncs
 
 | Repository | Role |
 |---|---|
-| [voice-ai-app](https://github.com/jiteshzope/voice-ai-app) | application, Helm chart, CI and release, **operator documentation** |
-| [voice-ai-infrastructure](https://github.com/jiteshzope/voice-ai-infrastructure) | AWS infrastructure (Terraform), including Argo CD |
-| [voice-ai-gitops-nonprod](https://github.com/jiteshzope/voice-ai-gitops-nonprod) | dev, qa, staging (where releases are verified before they come here) |
+| [voice-ai-app](https://github.com/Voice-AI-JZ/voice-ai-app) | application, Helm chart, CI and release, **operator documentation** |
+| [voice-ai-infrastructure](https://github.com/Voice-AI-JZ/voice-ai-infrastructure) | AWS infrastructure (Terraform), including Argo CD |
+| [voice-ai-gitops-nonprod](https://github.com/Voice-AI-JZ/voice-ai-gitops-nonprod) | dev, qa, staging (where releases are verified before they come here) |
 | **voice-ai-gitops-prod** (this one) | production |
 
-Setup and the whole flow: [setup guide](https://github.com/jiteshzope/voice-ai-app/blob/main/docs/aws/setup-guide.md)
-(section 9), [CI/CD](https://github.com/jiteshzope/voice-ai-app/blob/main/docs/aws/ci-cd.md).
+Setup and the whole flow: [setup guide](https://github.com/Voice-AI-JZ/voice-ai-app/blob/main/docs/aws/setup-guide.md)
+(section 9), [CI/CD](https://github.com/Voice-AI-JZ/voice-ai-app/blob/main/docs/aws/ci-cd.md).
 
 Layout and tooling are the same as the non-prod repository (`releases/`, `environments/production/`,
 `verifications/`, `bootstrap/`, `scripts/releasectl.py`, `scripts/verification.py`, `scripts/validate.sh`).
@@ -32,7 +32,7 @@ Rollback: the same workflow with *rollback*: only to a release that was verified
 
 ## Setup (once)
 1. Protect `main`: pull requests only, 1+ CODEOWNERS approval, required check *validate*, no bypass for bots, no
-   force pushes ([github.md](https://github.com/jiteshzope/voice-ai-app/blob/main/docs/aws/github.md); a single
+   force pushes ([github.md](https://github.com/Voice-AI-JZ/voice-ai-app/blob/main/docs/aws/github.md); a single
    maintainer needs the *For pull requests only* admin bypass, setup guide 4.5).
 2. Environment `production`: required reviewers (public repositories, or GitHub Enterprise for private ones),
    deployment branch `main`; variables `AWS_ACCOUNT_ID`, `AWS_REGION`, `AWS_PROMOTION_ROLE_ARN`,
