@@ -24,7 +24,7 @@ spec:
   syncPolicy:
     # main changes only through reviewed pull requests, so syncing it automatically is the approved state. Self-heal
     # reverts manual drift. Pruning is NOT automatic in production: removed resources are reported as OutOfSync and
-    # deleted by an operator after review (voice-ai-app/docs/aws/runbooks.md).
+    # deleted by an operator after review (voice-ai-application/docs/aws/runbooks.md).
     automated:
       prune: false
       selfHeal: true
