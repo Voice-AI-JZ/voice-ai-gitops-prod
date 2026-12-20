@@ -14,8 +14,9 @@ here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 manifests=()
 for file in "$here"/*project*.yaml "$here"/root-application.yaml; do manifests+=(-f "$file"); done
 
+# --force-conflicts: argocd-server creates the "default" project at its first start and owns the fields locked here.
 echo "Context: $(kubectl config current-context)"
-kubectl diff --server-side "${manifests[@]}" || true
+kubectl diff --server-side --force-conflicts "${manifests[@]}" || true
 read -r -p "Apply these Argo CD projects and the root application? [y/N] " answer
 [[ "$answer" == y || "$answer" == Y ]] || { echo "aborted"; exit 1; }
-kubectl apply --server-side "${manifests[@]}"
+kubectl apply --server-side --force-conflicts "${manifests[@]}"
