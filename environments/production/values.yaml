@@ -5,11 +5,11 @@
 # are written by scripts/releasectl.py (promotion workflow) and must not be edited here. Changes need a reviewed pull
 # request (CODEOWNERS); secrets live in AWS Secrets Manager only.
 environment: production
-publicHost: voiceai.example.com
+publicHost: app.guptagu.com
 config:
-  livekitUrl: wss://voiceai-production.livekit.cloud
+  livekitUrl: wss://voice-ai-agents-app-72w221tf.livekit.cloud
   agentName: egroup-receptionist-prod
-  s3Bucket: voiceai-production-documents-000000000000
+  s3Bucket: voiceai-production-documents-718386354013
 externalSecrets:
   clusterSecretStore: voiceai-production
   separateBroker: true
@@ -26,9 +26,10 @@ ingestion:
 migrations:
   seedDemoData: false
 smoke:
+  enabled: false   # until the DNS record of the first deployment exists
   checks: rollout,health,frontend,auth,websocket,telemetry
 ingress:
-  certificateArn: arn:aws:acm:eu-central-1:000000000000:certificate/00000000-0000-0000-0000-000000000020
+  certificateArn: arn:aws:acm:ap-southeast-2:718386354013:certificate/4cd25ae3-3c72-43e5-b32c-46f748046e68
 networkPolicy:
   albSourceCidrs: [10.20.0.0/22, 10.20.4.0/22, 10.20.8.0/22]
   probeSourceCidrs: [10.20.32.0/19, 10.20.64.0/19, 10.20.96.0/19]
