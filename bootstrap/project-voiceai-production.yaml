@@ -9,7 +9,7 @@ metadata:
 spec:
   description: voiceai production (production cluster, production account)
   sourceRepos:
-    - https://github.com/OWNER/voice-ai-gitops-prod.git
+    - https://github.com/Voice-AI-JZ/voice-ai-gitops-prod.git
   destinations:
     - {server: https://kubernetes.default.svc, namespace: production}
   clusterResourceWhitelist: []

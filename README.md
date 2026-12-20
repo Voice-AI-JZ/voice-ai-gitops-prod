@@ -40,4 +40,5 @@ Rollback: the same workflow with *rollback*: only to a release that was verified
    secret `PRODUCTION_BOT_PRIVATE_KEY`. Environment `production-read`: `PRODUCTION_BOT_APP_ID`,
    `PRODUCTION_BOT_PRIVATE_KEY`. Repository variables `NONPROD_GITOPS_REPOSITORY` (owner/name) and
    `NONPROD_GITOPS_REPOSITORY_NAME`.
-3. On the production admin host: `bootstrap/apply.sh https://github.com/<owner>/voice-ai-gitops-prod.git`.
+3. On the production admin host: `bootstrap/apply.sh` (again whenever a `bootstrap/*.yaml` file changes;
+   `bootstrap/applications/` is synced by the root Application).

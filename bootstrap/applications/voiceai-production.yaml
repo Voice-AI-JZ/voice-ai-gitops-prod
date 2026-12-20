@@ -10,7 +10,7 @@ metadata:
 spec:
   project: voiceai-production
   source:
-    repoURL: https://github.com/OWNER/voice-ai-gitops-prod.git
+    repoURL: https://github.com/Voice-AI-JZ/voice-ai-gitops-prod.git
     targetRevision: main
     path: environments/production/chart
     helm:

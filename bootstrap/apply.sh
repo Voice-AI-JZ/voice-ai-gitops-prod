@@ -1,26 +1,21 @@
 #!/usr/bin/env bash
-# Apply the Argo CD AppProject, the locked default project and the Applications of this repository. Run by an
-# administrator on the admin host (kubectl context of the PRODUCTION cluster):
-#   bootstrap/apply.sh https://github.com/<owner>/voice-ai-gitops-prod.git
+# Apply the Argo CD AppProjects, the locked default project and the root Application of this repository. The root
+# Application then creates the Applications in bootstrap/applications from main and keeps them in sync. Run by an
+# administrator on the admin host (kubectl context of the PRODUCTION cluster), once per cluster and whenever a
+# bootstrap/*.yaml file changes:
+#   bootstrap/apply.sh
 # Shows a server-side diff first and asks for confirmation.
 set -euo pipefail
 
-repo_url="${1:?usage: apply.sh <https URL of this GitOps repository>}"
-[[ "$repo_url" =~ ^https://github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+\.git$ ]] || { echo "not a GitHub HTTPS URL: $repo_url" >&2; exit 2; }
+(($# == 0)) || { echo "usage: apply.sh (no arguments; the repository URL is in the manifests)" >&2; exit 2; }
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-rendered="$(mktemp -d)"
-trap 'rm -rf "$rendered"' EXIT
 
-for file in "$here"/*.yaml "$here"/applications/*.yaml; do
-  sed "s#https://github.com/OWNER/[A-Za-z0-9_.-]*\.git#${repo_url}#g" "$file" > "$rendered/$(basename "$file")"
-done
-if grep -q "OWNER" "$rendered"/*.yaml; then
-  echo "placeholder OWNER left in a manifest" >&2
-  exit 1
-fi
+# Projects first: the root Application is refused while its project does not exist.
+manifests=()
+for file in "$here"/*project*.yaml "$here"/root-application.yaml; do manifests+=(-f "$file"); done
 
 echo "Context: $(kubectl config current-context)"
-kubectl diff --server-side -f "$rendered" || true
-read -r -p "Apply these Argo CD projects and applications? [y/N] " answer
+kubectl diff --server-side "${manifests[@]}" || true
+read -r -p "Apply these Argo CD projects and the root application? [y/N] " answer
 [[ "$answer" == y || "$answer" == Y ]] || { echo "aborted"; exit 1; }
-kubectl apply --server-side -f "$rendered"
+kubectl apply --server-side "${manifests[@]}"

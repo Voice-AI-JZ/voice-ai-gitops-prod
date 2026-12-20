@@ -1,0 +1,17 @@
+# Project of the root Application. It may create Application objects in the argocd namespace and nothing else: no
+# AppProject, ApplicationSet, Secret or workload. Applied by an administrator with bootstrap/apply.sh (not synced from
+# Git), so a commit cannot widen it.
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: voiceai-production-root
+  namespace: argocd
+spec:
+  description: Root Application of the production cluster (creates the voiceai Applications)
+  sourceRepos:
+    - https://github.com/Voice-AI-JZ/voice-ai-gitops-prod.git
+  destinations:
+    - {server: https://kubernetes.default.svc, namespace: argocd}
+  clusterResourceWhitelist: []
+  namespaceResourceWhitelist:
+    - {group: argoproj.io, kind: Application}

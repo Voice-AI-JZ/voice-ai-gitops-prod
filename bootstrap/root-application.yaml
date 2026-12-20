@@ -1,0 +1,34 @@
+# Root Application (App of Apps): keeps the Applications in bootstrap/applications equal to main. Applied by an
+# administrator with bootstrap/apply.sh; it does not manage itself or the AppProjects.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: voiceai-production-root
+  namespace: argocd
+  annotations:
+    # Commit status argocd/voiceai-production-root on commits that changed an Application.
+    notifications.argoproj.io/subscribe.on-deployed.github: ""
+    notifications.argoproj.io/subscribe.on-sync-failed.github: ""
+  # No resources finalizer: deleting the root leaves the Applications and their workloads in place.
+spec:
+  project: voiceai-production-root
+  source:
+    repoURL: https://github.com/Voice-AI-JZ/voice-ai-gitops-prod.git
+    targetRevision: main
+    path: bootstrap/applications
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: argocd
+  syncPolicy:
+    # No pruning: removing a file never deletes an Application. An administrator deletes it after review.
+    automated:
+      prune: false
+      selfHeal: true
+      allowEmpty: false
+    syncOptions:
+      - CreateNamespace=false
+      - FailOnSharedResource=true
+    retry:
+      limit: 3
+      backoff: {duration: 30s, factor: 2, maxDuration: 5m}
+  revisionHistoryLimit: 20
