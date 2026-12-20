@@ -29,6 +29,7 @@ smoke:
   enabled: false   # until the DNS record of the first deployment exists
   checks: rollout,health,frontend,auth,websocket,telemetry
 ingress:
+  deletionProtection: false   # teardown: lets the controller delete the ALB; remove this line before provisioning again
   certificateArn: arn:aws:acm:ap-southeast-2:718386354013:certificate/4cd25ae3-3c72-43e5-b32c-46f748046e68
 networkPolicy:
   albSourceCidrs: [10.20.0.0/22, 10.20.4.0/22, 10.20.8.0/22]
