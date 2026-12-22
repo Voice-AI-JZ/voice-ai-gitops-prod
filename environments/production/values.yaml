@@ -26,7 +26,6 @@ ingestion:
 migrations:
   seedDemoData: false
 smoke:
-  enabled: false   # until the DNS record of the first deployment exists
   checks: rollout,health,frontend,auth,websocket,telemetry
 ingress:
   certificateArn: arn:aws:acm:ap-southeast-2:718386354013:certificate/33ec7a4e-7d2b-4030-a40a-a0392bf4d231
