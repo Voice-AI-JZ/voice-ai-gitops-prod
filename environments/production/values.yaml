@@ -8,7 +8,7 @@ environment: production
 publicHost: app.guptagu.com
 config:
   livekitUrl: wss://voice-ai-agents-app-72w221tf.livekit.cloud
-  agentName: egroup-receptionist-prod
+  agentName: guptagu-receptionist-prod
   s3Bucket: voiceai-production-documents-718386354013
 externalSecrets:
   clusterSecretStore: voiceai-production
