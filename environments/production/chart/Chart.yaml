@@ -6,8 +6,8 @@ description: >-
 type: application
 # The chart version is stamped by the release workflow (0.1.0-<release id>); the GitOps repositories hold an immutable
 # snapshot of the chart for every release, so this field is informational there.
-version: 0.1.0-r7-fbcf90f
-appVersion: "r7-fbcf90f"
+version: 0.1.0-r10-187152b
+appVersion: "r10-187152b"
 kubeVersion: ">=1.33.0-0"
 maintainers:
   - name: voiceai-platform
